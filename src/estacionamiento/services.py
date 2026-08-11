@@ -27,7 +27,9 @@ def validar_horas(horas: float) -> bool:
 
 def validar_tarifa(tarifa: float) -> bool:
     """Valida que la tarifa por hora sea un número mayor a cero."""
-    return isinstance(tarifa, (int, float)) and not isinstance(tarifa, bool) and tarifa > 0
+    return (
+        isinstance(tarifa, (int, float)) and not isinstance(tarifa, bool) and tarifa > 0
+    )
 
 
 def folio_existe(vehiculos: list[VehiculoEstacionado], folio: int) -> bool:
