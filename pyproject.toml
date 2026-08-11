@@ -1,0 +1,26 @@
+[project]
+name = "recuperacion-python-2330169"
+version = "0.1.0"
+description = "Sistema de gestion de estacionamiento - Examen de Recuperacion"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+estacionamiento = "estacionamiento:main"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 88
+
+[tool.uv.build-backend]
+module-name = "estacionamiento"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.2",
+]
