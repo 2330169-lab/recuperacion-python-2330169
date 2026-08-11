@@ -87,6 +87,13 @@ def test_registrar_vehiculo_horas_negativas():
         services.registrar_vehiculo(vehiculos, 1, "ABC123", "Danna Doria", -3, 15.0)
 
 
+def test_registrar_vehiculo_folio_invalido():
+    vehiculos = []
+
+    with pytest.raises(ValueError):
+        services.registrar_vehiculo(vehiculos, 0, "ABC123", "Danna Doria", 3, 15.0)
+
+
 # ---------------------------------------------------------------------
 # Búsqueda sin resultados (1)
 # ---------------------------------------------------------------------

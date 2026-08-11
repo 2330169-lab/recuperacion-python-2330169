@@ -32,6 +32,11 @@ def validar_tarifa(tarifa: float) -> bool:
     )
 
 
+def validar_folio(folio: int) -> bool:
+    """Valida que el folio sea un entero mayor a cero."""
+    return isinstance(folio, int) and not isinstance(folio, bool) and folio > 0
+
+
 def folio_existe(vehiculos: list[VehiculoEstacionado], folio: int) -> bool:
     """Indica si ya existe un registro con el folio proporcionado."""
     return any(vehiculo.folio == folio for vehiculo in vehiculos)
@@ -59,6 +64,8 @@ def registrar_vehiculo(
 
     Lanza ValueError si el folio ya existe o si algún dato no es válido.
     """
+    if not validar_folio(folio):
+        raise ValueError("El folio debe ser un número entero mayor a cero.")
     if folio_existe(vehiculos, folio):
         raise ValueError(f"El folio {folio} ya se encuentra registrado.")
     if not validar_placa(placa):
